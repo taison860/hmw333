@@ -1,19 +1,15 @@
-
-
-import './App.css'
+import "./App.css"
 import img1 from './img/image36.png'
 import img2 from './img/image38.png'
 import img3 from './img/image39.png'
 import img4 from './img/image43.png'
-import logo from './img/Logo.svg'
-import Cards from './ui/Cards'
-import { Pagination } from 'antd'
-import React, { useState } from 'react'
+import { useState } from 'react';
+import { Pagination } from 'antd';
+import Card from './Card.jsx';
 
-const App = () => {
-  const fruits = ['apple', 'banana', 'melon', 'watermelon', 'mango']
+function App() {
 
-   const plugins = [
+    const plugins = [
     {
       id: 1,
       img: img1,
@@ -86,11 +82,7 @@ const App = () => {
       title: 'Invoice Creator',
       price: 100
     }
-
   ];
-
-
-
   const [currentPage, setCurrentPage] = useState(1)
   const pageSize = 4
 
@@ -98,39 +90,21 @@ const App = () => {
   const currentPlugins = plugins.slice(startIndex, startIndex + pageSize)
 
   return (
-    <div className='container'>
-      <div className='grid grid-cols-4 gap-4 mt-3'>
-        {fruits.map((fruit, indx) => (
-          <div
-            key={indx}
-            className='duration-300 ease-out hover:scale-[1.1] py-3 px-5 bg-[#000c73] text-[#fff]'
-          >
-            <h2>Fruit: {fruit}</h2>
-          </div>
-        ))}
-      </div>
-
-      <header className='mt-5'>
-        <div className='flex pb-[18px] justify-center border-b border-[#F3F3F3]'>
-          <img src={logo} alt="logo" />
-        </div>
-      </header>
-
-      <section className='grid grid-cols-2 gap-4 mt-5'>
-        {currentPlugins.map((plugin) => (
-          <Cards key={plugin.id} plugin={plugin} />
-        ))}
-      </section>
-
-      <div className='flex justify-center mt-6'>
-        <Pagination
-          current={currentPage}
-          pageSize={pageSize}
-          total={plugins.length}
-          onChange={(page) => setCurrentPage(page)}
-        />
-      </div>
+   <div className="container">
+    <section  className='grid grid-cols-2 gap-5 mt-5'>
+     {currentPlugins.map((plugin) => (
+        <Card key={plugin.id} plugin={plugin} />
+      ))}
+    </section>
+    <div className='flex justify-center mt-6' >
+      <Pagination
+      current={currentPage}
+      pageSize={pageSize}
+      total={plugins.length}
+      onChange={(page) => setCurrentPage(page)}
+      />
     </div>
+   </div>
   )
 }
 
